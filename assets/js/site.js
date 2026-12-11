@@ -209,7 +209,7 @@
     });
   }
 
-  /* ---------- Inquiry form (opens the visitor's email app) ---------- */
+  /* ---------- Estimate form: Netlify Forms, with the email app as a fallback ---------- */
   var form = document.getElementById('estimate');
   if (form) {
     var errorBox = document.getElementById('form-error');
@@ -249,8 +249,23 @@
       lastBody = buildBody(f);
       var subject = 'Estimate inquiry: ' + f.get('service') + ' (' + f.get('name') + ')';
       // Show honest status first: the email is not sent until the visitor presses send.
-      statusBox.hidden = false;
-      window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lastBody);
+      // Send through Netlify Forms; if that fails, fall back to the visitor's email app.
+      var goBtn = document.getElementById('estimate-go');
+      if (goBtn) { goBtn.disabled = true; goBtn.textContent = 'Sending…'; }
+      var openMail = function () {
+        statusBox.hidden = false;
+        statusBox.querySelector('.form__fallback').hidden = false;
+        window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lastBody);
+        if (goBtn) { goBtn.disabled = false; goBtn.textContent = 'Send request'; }
+      };
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
+        .then(function (r) {
+          if (!r.ok) throw new Error('send');
+          statusBox.hidden = false;
+          statusBox.querySelector('.form__sent').hidden = false;
+          Array.prototype.forEach.call(form.querySelectorAll('.field, .field-row, #estimate-go, .form__note'), function (el) { el.hidden = true; });
+        })
+        .catch(openMail);
     });
     form.addEventListener('input', function (e) {
       if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) e.target.setAttribute('aria-invalid', 'false');

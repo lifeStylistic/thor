@@ -1,0 +1,12 @@
+{
+  "name": "thor-construction-site",
+  "private": true,
+  "type": "module",
+  "description": "THOR Construction website: static pages plus Netlify Functions for the AI remodel preview.",
+  "scripts": {
+    "build": "node tools/copy_site.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

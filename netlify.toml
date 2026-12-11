@@ -1,30 +1,23 @@
 # Netlify settings for the THOR Construction site.
-# The built pages are committed, so there is no build step: publish the repo root.
+# Pages are pre-built and committed (see README). The build step only copies the
+# public files into dist/, so sources, tools and photo masters are never published.
 [build]
-  publish = "."
-  command = ""
+  command = "node tools/copy_site.mjs"
+  publish = "dist"
 
-# Source files, tools and full-size photo masters are not part of the public site.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# AI remodel preview API (see netlify/functions/)
 [[redirects]]
-  from = "/src/*"
-  to = "/404.html"
-  status = 404
+  from = "/api/render"
+  to = "/.netlify/functions/render-start"
+  status = 200
   force = true
 
 [[redirects]]
-  from = "/tools/*"
-  to = "/404.html"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "/assets/img/src/*"
-  to = "/404.html"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "/README.md"
-  to = "/404.html"
-  status = 404
+  from = "/api/render-status"
+  to = "/.netlify/functions/render-status"
+  status = 200
   force = true
