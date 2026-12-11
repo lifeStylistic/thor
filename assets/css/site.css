@@ -874,3 +874,103 @@ a.direct__link:hover { color: var(--cedar); padding-left: .5rem; }
 .contact__quote figcaption span { color: var(--cedar); letter-spacing: .1em; }
 .contact__quote a { color: var(--paper); }
 .facts__sub { font-family: var(--font-body); font-weight: 500; font-size: .875rem; color: var(--muted-dark); }
+
+/* ---------- Our Work (Instagram embeds) ---------- */
+.page-hero--plain { min-height: 62vh; min-height: 62svh; background: radial-gradient(120% 90% at 85% 20%, #2b2620 0%, var(--ink) 60%); }
+.page-hero__mark { position: absolute; z-index: 0; right: calc(var(--gutter) - 2vw); top: 50%; translate: 0 -42%; width: clamp(220px, 34vw, 520px); height: auto; opacity: .16; pointer-events: none; }
+@media (max-width: 767px) { .page-hero__mark { top: 22%; right: -8%; width: 62vw; opacity: .12; } }
+.page-hero--plain .hero__actions { margin-top: var(--s-5); display: flex; flex-wrap: wrap; gap: var(--s-2); }
+@media (max-width: 767px) { .page-hero--plain .hero__actions .btn { flex: 1 1 100%; } }
+
+.ig { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(180deg, var(--ink) 0%, #1f1c18 55%, var(--ink) 100%); color: var(--paper); padding-block: clamp(3rem, 2rem + 3vw, 5rem) calc(var(--section) + 4rem); }
+.ig__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.ig__mark { position: absolute; opacity: .07; }
+.ig__mark img { width: 100%; height: auto; }
+.ig__mark--1 { width: clamp(320px, 48vw, 760px); left: -12%; top: 18%; }
+.ig__mark--2 { width: clamp(260px, 34vw, 520px); right: -8%; top: 62%; }
+.ig__note { font-size: var(--fs-small); color: var(--muted-light); max-width: 46rem; margin-bottom: var(--s-5); }
+.ig-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); align-items: start; }
+@media (min-width: 720px) { .ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); } .ig-grid__item:nth-child(even) { translate: 0 3rem; } }
+@media (min-width: 1100px) {
+  .ig-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 2.4vw, 2.75rem); }
+  .ig-grid__item:nth-child(even) { translate: none; }
+  .ig-grid__item:nth-child(3n+2) { translate: 0 4rem; }
+  .ig-grid__item:nth-child(3n) { translate: 0 1.75rem; }
+}
+/* Each post is a floating tile: soft corners, light frame, deep shadow */
+.ig-grid__item {
+  min-width: 0; overflow: hidden; background: #fff;
+  border-radius: var(--r-lg); border: 5px solid rgba(244, 241, 234, .94);
+  box-shadow: var(--shadow-float);
+  transition: box-shadow 300ms var(--ease-ui), scale 300ms var(--ease-ui);
+}
+.ig-grid__item:hover { scale: 1.015; box-shadow: 0 50px 90px -30px rgba(0, 0, 0, .75), 0 18px 32px -16px rgba(0, 0, 0, .45); }
+/* Instagram sets a 326px minimum width inline; let posts shrink to fit narrow phones. */
+.ig-grid .instagram-media, .ig-grid iframe.instagram-media { min-width: 0 !important; max-width: 100% !important; width: 100% !important; margin: 0 !important; border: 0 !important; border-radius: calc(var(--r-lg) - 5px) !important; box-shadow: none !important; display: block; }
+/* Before embed.js runs (or if it is blocked), each post is a simple link card. */
+.ig-grid blockquote.instagram-media { display: grid; place-items: center; min-height: 220px; padding: var(--s-4); }
+.ig-grid blockquote.instagram-media a { font-weight: 650; color: var(--cedar-deep); text-decoration: none; }
+.ig-grid blockquote.instagram-media a::before { content: "@thor_construction"; display: block; text-align: center; font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted-dark); margin-bottom: .35rem; }
+
+/* Elements waiting to slide in sit up to 56px off to the side; never let that widen the page.
+   (clip, unlike hidden, keeps position: sticky working inside main.) */
+main { overflow-x: clip; }
+/* Instagram tiles: keep the staggered float-in, but make hover respond immediately */
+@media (prefers-reduced-motion: no-preference) {
+  .js .ig-grid__item[data-reveal] {
+    transition-property: opacity, transform, box-shadow, scale;
+    transition-duration: 900ms, 1100ms, 300ms, 300ms;
+    transition-timing-function: var(--ease-out), var(--ease-out), var(--ease-ui), var(--ease-ui);
+    transition-delay: calc(var(--d, 0ms) + 120ms), calc(var(--d, 0ms) + 120ms), 0s, 0s;
+  }
+}
+
+/* ---------- Real THOR photos: labels and crops ---------- */
+.tag--real { background: var(--cedar); color: var(--ink); font-weight: 600; }
+.hero__credit--real { color: var(--paper); }
+.hero__credit--real::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .45rem; border-radius: 50%; background: var(--cedar); vertical-align: .05em; }
+.svc-card__tag { position: absolute; z-index: 2; top: var(--s-2); left: var(--s-2); padding: .3rem .7rem; border-radius: 999px; background: var(--cedar); color: var(--ink); font-size: .6875rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.svc-card__tag--ill { background: rgba(20, 20, 19, .72); color: var(--paper); font-weight: 500; }
+/* Home + Work banners: keep the hood, range and island in frame; the tall source suits phones */
+.page--index .hero__media img, .page-hero--work .page-hero__media img { object-position: 50% 64%; }
+@media (max-width: 767px) { .page--index .hero__media img, .page-hero--work .page-hero__media img { object-position: 55% 60%; } }
+.svc-card--a img { object-position: 50% 58% !important; }
+.svc-card--c img { object-position: 50% 58%; }
+.svc--feature .svc__media img { object-position: 50% 66%; }
+#whole-home .svc__media img { object-position: 50% 62%; }
+#bathroom .svc__media img { object-position: 50% 40%; }
+.hero__floats .fw-2 img { object-position: 60% 50%; }
+
+/* ---------- Our Work: project gallery ---------- */
+.projects { background: var(--paper); color: var(--text-dark); padding-block: var(--section); }
+.projects .eyebrow { color: var(--cedar-deep); }
+.projects .section-head__copy { color: var(--muted-dark); }
+.project { display: grid; gap: var(--s-4); padding-block: clamp(2.5rem, 2rem + 3vw, 5rem); border-top: 1px solid var(--line-light); scroll-margin-top: calc(var(--header-h) + 16px); }
+.project__title { font-family: var(--font-display); font-stretch: 108%; font-weight: 700; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.375rem); line-height: 1.08; letter-spacing: -.015em; margin-bottom: var(--s-2); }
+.project__desc { color: var(--muted-dark); max-width: 30rem; }
+.project__photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); margin: 0; padding: 0; list-style: none; align-items: start; }
+.project__photo { position: relative; aspect-ratio: 3 / 4; }
+.project--n1 .project__photos { grid-template-columns: minmax(0, 1fr); max-width: 28rem; }
+.project--mosaic .project__photos { max-width: 40rem; }
+.project--mosaic .project__photo { aspect-ratio: 4 / 3; }
+.project--n3 .project__photo:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+.project__btn { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: inherit; overflow: hidden; }
+.project__btn img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out); }
+.project__btn:hover img, .project__btn:focus-visible img { transform: scale(1.04); }
+.project__btn:focus-visible { outline-offset: -4px; }
+.project__cap { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none; padding: var(--s-5) var(--s-2) var(--s-2); background: linear-gradient(0deg, rgba(12, 12, 11, .85), rgba(12, 12, 11, 0)); color: var(--paper); font-size: .875rem; line-height: 1.35; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.project__state { padding: .15rem .55rem; border-radius: 999px; background: rgba(244, 241, 234, .2); border: 1px solid rgba(244, 241, 234, .45); font-size: .6875rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.project--kitchen .project__photo:first-child img { object-position: 50% 66%; }
+.project--fireplace .project__photo img { object-position: 50% 60%; }
+@media (min-width: 900px) {
+  .project { grid-template-columns: 4fr 8fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .project__head { position: sticky; top: calc(var(--header-h) + var(--s-4)); }
+  .project--n3 .project__photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .project--n3 .project__photo:first-child { grid-column: auto; aspect-ratio: 3 / 4; }
+  .project__photos { gap: var(--s-4); }
+  .project__photo:nth-child(even) { translate: 0 2.5rem; }
+  .project:has(.project__photo:nth-child(2)) { padding-bottom: calc(clamp(2.5rem, 2rem + 3vw, 5rem) + 2.5rem); }
+}
+.page-hero--work .page-hero__shade { background: linear-gradient(90deg, rgba(12, 12, 11, .88) 0%, rgba(12, 12, 11, .6) 50%, rgba(12, 12, 11, .25) 100%), linear-gradient(0deg, rgba(12, 12, 11, .75), rgba(12, 12, 11, 0) 60%); }
+/* Phone photos of real work: a touch of lift so they read under the dark banner overlay */
+.page--index .hero__media img, .page-hero--work .page-hero__media img { filter: brightness(1.12) saturate(1.06); }

@@ -6,6 +6,7 @@ Static, multi-page site for THOR Construction (Corvallis, Oregon): plain HTML, C
 |---|---|---|
 | Home | `/` | `src/pages/index.html` |
 | Services | `/services/` | `src/pages/services.html` |
+| Our Work (Instagram posts) | `/work/` | `src/pages/work.html` |
 | Inspiration | `/inspiration/` | `src/pages/inspiration.html` |
 | About | `/about/` | `src/pages/about.html` |
 | Plan your project | `/planning/` | `src/pages/planning.html` |
@@ -13,6 +14,8 @@ Static, multi-page site for THOR Construction (Corvallis, Oregon): plain HTML, C
 | Not found | `/404.html` | `src/pages/404.html` |
 
 Old single-page links such as `/#contact` redirect to the matching page.
+
+**Our Work** shows THOR's Instagram posts as official Instagram embeds. To add a post, copy one `<div class="ig-grid__item">…</div>` line in `src/pages/work.html`, change both links to the new post's address, keep newest first, and rebuild. Instagram's `embed.js` is included once at the end of that page through the page's `endscript:` setting. Don't paste it into the page body again.
 
 ## Preview locally
 

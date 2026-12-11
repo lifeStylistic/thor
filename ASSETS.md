@@ -10,9 +10,28 @@ Every image on the site and where it came from. Keep this up to date when photos
 | `assets/brand/thor-logo-light.webp` / `.png` | Derived from `logo.webp`: black background removed, letterforms recolored warm off-white (#f4f1ea) | Used in the header and footer. |
 | `assets/brand/favicon.png`, `apple-touch-icon.png` | Derived from the Oregon outline inside the logo, recolored cedar on graphite | |
 
-## Photography: all illustrative (AI-generated)
+## Photography: THOR Construction projects (real)
 
-**None of these images shows a completed THOR Construction project.** They were generated with Canva's AI image generator (via the Canva connector, December 2026) as photorealistic *design inspiration*, and every placement on the site is labeled "Illustrative image" or carries a section-level disclaimer. Canva's terms let the account holder use AI-generated output commercially. Check the current terms for the Canva account that generated them before launch.
+Supplied by the site owner in December 2026 as THOR Construction's own work. Saved upright with all camera metadata (EXIF, including any location data) removed. On the site these carry a "THOR project" label; photos taken before a job was finished are marked "In progress" on the Our Work page.
+
+| Master (`assets/img/src/`) | Subject | Used on |
+|---|---|---|
+| `thor-kitchen-wide.jpg` | Kitchen: butcher-block island, wood hood, patterned backsplash | Home banner, Our Work banner, Services (kitchen), Our Work gallery |
+| `thor-kitchen-range.jpg` | Kitchen range wall and wood hood | Home service card, Our Work gallery |
+| `thor-kitchen-window.jpg` | Kitchen sink window and lit floating shelves | Services (floating tile), Our Work gallery |
+| `thor-fireplace.jpg`, `thor-fireplace-hearth.jpg` | Herringbone tile fireplace with stone-capped hearth | Home card, Services (whole home), Home About teaser, Our Work gallery |
+| `thor-wave-shower.jpg`, `thor-wave-shower-night.jpg`, `thor-wave-shower-bench.jpg` | Wave-tile shower with lit mosaic niche and bench | Home banner tile, Services (bathroom), Our Work |
+| `thor-grey-shower-corner.jpg`, `thor-grey-shower-niche.jpg`, `thor-grey-shower-valve.jpg` (in progress) | Handmade grey tile shower with stone-shelf niche | Home card, About, Our Work |
+| `thor-glass-shower.jpg`, `thor-glass-bath-wall.jpg`, `thor-glass-vanity.jpg`, `thor-glass-floor.jpg` (all in progress) | Iridescent glass tile bathroom | Home statement tile, Our Work |
+| `thor-stone-shower.jpg`, `thor-stone-shower-seat.jpg`, `thor-stone-shower-floor.jpg` (in progress) | Stone-look tile shower, pebble niche and floor, teak seat | Home statement tile, Our Work |
+| `thor-mosaic-backsplash.jpg` | Linear glass and marble mosaic backsplash | Home banner tile, Our Work |
+| `thor-white-shower.jpg` | Vertical white tile shower with mosaic band | Our Work |
+
+The phone photos are about 1500 px wide, so the largest size served is 1440 px. Higher-resolution originals from Kyle's camera roll would sharpen the full-screen banners.
+
+## Photography: illustrative (AI-generated)
+
+**None of these images shows a THOR Construction project.** They remain only where no real photo exists yet (fencing, painting, mood-board and background images). They were generated with Canva's AI image generator (via the Canva connector, December 2026) as photorealistic *design inspiration*, and every placement on the site is labeled "Illustrative image" or carries a section-level disclaimer. Canva's terms let the account holder use AI-generated output commercially. Check the current terms for the Canva account that generated them before launch.
 
 Do not caption these as THOR work, add locations or client names to them, or use them in before-and-after comparisons.
 
@@ -30,6 +49,10 @@ Do not caption these as THOR work, add locations or client names to them, or use
 
 Responsive AVIF / WebP / JPEG files in `assets/img/` are generated from these masters by `tools/build_images.py`.
 
+## Instagram posts (Our Work page)
+
+`/work/` embeds 22 public posts from THOR's own Instagram account, @thor_construction, using Instagram's official embed code. The photos are served by Instagram, not stored in this repository. These are the only images on the site that show real THOR projects. Because the embeds load from Instagram (Meta), visitors' browsers connect to Instagram on that page only.
+
 ## Reviews
 
 Quotes on the Home, About and Contact pages are verbatim excerpts from public Google reviews of THOR Construction, as shown at https://reviews.birdeye.com/thor-construction-170386295416465 (read December 2026: 5.0 average, 17 Google reviews). Reviewers are shown by first name and last initial. Update the rating and count in `src/partials/reviews.html`, `src/pages/index.html`, `src/pages/about.html` and `src/pages/contact.html` as new reviews arrive. Out of courtesy, consider letting quoted reviewers know, or asking before featuring them.
@@ -45,9 +68,9 @@ Quotes on the Home, About and Contact pages are verbatim excerpts from public Go
 
 The strongest upgrade available is real photos of THOR's own work. Priority list:
 
-1. A finished THOR kitchen (wide, natural light): would replace the hero and kitchen service image.
-2. A finished THOR bathroom.
-3. A THOR fence and a painting job.
+1. A THOR fence and a painting job (the last services still shown with illustrative images).
+2. Finished photos of the in-progress jobs (iridescent glass bathroom, grey tile shower with fixtures).
+3. Higher-resolution originals of the kitchen for the full-screen banners.
 4. A photo of the owner on a job site (for the About section).
 5. Matched before-and-after pairs from the same project (would enable a before/after slider).
 

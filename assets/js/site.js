@@ -23,7 +23,12 @@
     groups.get(key).push(el);
   });
   groups.forEach(function (els) {
-    els.forEach(function (el, i) { if (i) el.style.setProperty('--d', Math.min(i * stagger, 500) + 'ms'); });
+    // Long lists (e.g. a grid of posts) stagger across each row of three, not down the whole list.
+    var long = els.length > 6;
+    els.forEach(function (el, i) {
+      var step = long ? i % 3 : i;
+      if (step) el.style.setProperty('--d', Math.min(step * stagger, 500) + 'ms');
+    });
   });
 
   function showAll() { reveals.forEach(function (el) { el.classList.add('is-in'); }); }
@@ -167,7 +172,7 @@
       var thumb = t.querySelector('img');
       lbImg.src = t.getAttribute('data-full');
       lbImg.alt = thumb ? thumb.alt : '';
-      lbText.textContent = t.getAttribute('data-caption') + ' (illustrative)';
+      lbText.textContent = t.getAttribute('data-caption') + (t.hasAttribute('data-illustrative') ? ' (illustrative)' : ' · THOR project');
       lbCount.textContent = (current + 1) + ' / ' + triggers.length;
     }
     triggers.forEach(function (t, i) {

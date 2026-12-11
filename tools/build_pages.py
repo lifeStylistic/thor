@@ -18,6 +18,7 @@ Each page file starts with a front-matter block:
   mobilebar: yes              (show the floating Call / Estimate bar)
   herow: 800,1280,1920        (hero image widths to preload; default up to 2560)
   ctaimg: whole-home          (background photo for the closing call to action)
+  endscript: https://...      (one external script added once at the end of <body>)
   ---
 
 Insert a shared partial anywhere with  [[include reviews]]
@@ -133,7 +134,11 @@ def main():
             html += part["mobilebar"]
         if "data-lightbox" in body:
             html += part["lightbox"]
-        html += '<script src="/assets/js/site.js" defer></script>\n</body>\n</html>\n'
+        html += '<script src="/assets/js/site.js" defer></script>\n'
+        if meta.get("endscript"):
+            # A third-party script (e.g. Instagram embed.js), included once at the very end of the page.
+            html += f'<script async src="{meta["endscript"]}"></script>\n'
+        html += '</body>\n</html>\n'
         html = re.sub(r"\[\[include (\w+)\]\]", lambda m: part[m.group(1)], html)
         html = render(html)
         out = ROOT / ("index.html" if path == "/" else ("404.html" if page.stem == "404" else path.strip("/") + "/index.html"))
