@@ -188,10 +188,10 @@ button { font: inherit; color: inherit; }
 .nav__phone a { font-variant-numeric: tabular-nums; color: var(--muted-light) !important; }
 .nav__toggle { display: none; }
 
-@media (max-width: 1099px) {
+@media (max-width: 1279px) {
   .nav__phone { display: none; }
 }
-@media (max-width: 899px) {
+@media (max-width: 1059px) {
   .nav__toggle {
     display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; min-width: 44px; padding: 0 .25rem;
     background: none; border: 0; cursor: pointer; position: relative; z-index: 2;
@@ -685,7 +685,7 @@ a.direct__link:hover { color: var(--cedar); padding-left: .5rem; }
 }
 
 /* Desktop menu doesn't need "Home" (the logo links home) */
-@media (min-width: 900px) { .nav__home { display: none; } }
+@media (min-width: 1060px) { .nav__home { display: none; } }
 .nav__menu a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
 
 /* Page hero */
@@ -1042,7 +1042,7 @@ main { overflow-x: clip; }
 }
 .site-header.is-solid::after { opacity: 1; }
 .site-header.is-solid { border-bottom-color: transparent; }
-@media (max-width: 899px) {
+@media (max-width: 1059px) {
   .brand { position: relative; z-index: 2; }
   .nav__menu { overflow-y: auto; overscroll-behavior: contain; justify-content: flex-start; padding-top: calc(var(--header-h) + 3rem); }
   .nav.is-open .nav__menu { background: var(--ink); }
@@ -1134,3 +1134,7 @@ main { overflow-x: clip; }
 .saveview { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; align-content: center; gap: var(--s-3); padding: var(--s-4) var(--gutter); background: rgba(10, 10, 9, .94); color: var(--paper); text-align: center; }
 .saveview__img { max-width: 100%; max-height: 70vh; max-height: 70dvh; width: auto; height: auto; border-radius: var(--r-md); -webkit-touch-callout: default; user-select: auto; }
 .saveview__tip { font-size: 1.0625rem; max-width: 22rem; }
+
+/* ---------- Header nav: never wrap ---------- */
+.nav__menu a, .nav__menu .btn { white-space: nowrap; }
+.brand { flex-shrink: 0; }

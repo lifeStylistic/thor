@@ -146,7 +146,7 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-  window.matchMedia('(min-width: 900px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
+  window.matchMedia('(min-width: 1060px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
 
   /* ---------- Service links (/contact/?service=...) preselect the form ---------- */
   var serviceSelect = document.getElementById('f-service');
