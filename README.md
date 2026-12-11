@@ -81,3 +81,19 @@ Corner radii (`--r-lg`, `--r-md`, `--r-sm`), shadows, durations, distances and e
 ## Inquiry form
 
 There is no form backend. The form opens the visitor's email app with a pre-filled message to kylethorsness10@gmail.com. The page tells visitors that the message is not sent until they press send, and shows the direct email and phone as a fallback. To receive submissions directly instead, connect a form service such as Netlify Forms, Formspree or Cloudflare Pages Functions, and show a success message only after that service confirms receipt.
+
+## "See your remodel" AI tool (`/visualize/`)
+
+Homeowners upload a room photo, pick a style and get an AI design concept from Google Gemini, then can send it to Kyle.
+
+Settings (Netlify → Project configuration → Environment variables):
+
+| Variable | Required | Default | What it does |
+|---|---|---|---|
+| `GEMINI_API_KEY` | yes | – | Google AI Studio API key (billing on). Without it the page runs in a labeled preview mode. |
+| `GEMINI_IMAGE_MODEL` | no | `gemini-nano-banana-3` | The Gemini image model. Change this if Google renames or retires the model. |
+| `RENDER_PER_VISITOR` | no | `3` | Concepts per visitor per day. |
+| `RENDER_DAILY_LIMIT` | no | `100` | Concepts per day for the whole site (cost cap: about $0.034 each). |
+
+Code: `src/pages/visualize.html` (page), `assets/js/visualize.js` (browser), `netlify/functions/` and `netlify/lib/render-shared.mjs` (server, including the AI instructions in `buildPrompt`).
+Requests sent to Kyle arrive through Netlify Forms (`ai-concept`; the Contact page uses `estimate`). Set an email notification under Netlify → Project configuration → Notifications.
