@@ -19,7 +19,7 @@
 <link rel="preload" href="/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/avif" imagesrcset="/assets/img/exterior-dusk-800.avif 800w, /assets/img/exterior-dusk-1280.avif 1280w, /assets/img/exterior-dusk-1920.avif 1920w, /assets/img/exterior-dusk-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="/assets/css/site.css?v=2dea754068">
+<link rel="stylesheet" href="/assets/css/site.css?v=bdefc8fd21">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
@@ -53,6 +53,7 @@
         <li class="nav__home"><a href="/" data-nav="home">Home</a></li>
         <li><a href="/services/" data-nav="services">Services</a></li>
         <li><a href="/work/" data-nav="work">Our Work</a></li>
+        <li><a href="/visualize/" data-nav="visualize">See Your Remodel</a></li>
         <li><a href="/inspiration/" data-nav="inspiration">Inspiration</a></li>
         <li><a href="/about/" data-nav="about">About</a></li>
         <li><a href="/planning/" data-nav="planning">Planning</a></li>
@@ -91,7 +92,9 @@
         <p class="contact__tip" data-hero style="--hd:820ms">Not sure what to include? <a href="/planning/">Here’s a quick guide.</a></p>
       </div>
 
-      <form class="form" id="estimate" novalidate data-hero-float aria-describedby="form-note">
+      <form class="form" id="estimate" name="estimate" method="POST" action="/contact/" data-netlify="true" netlify-honeypot="bot-field" novalidate data-hero-float aria-describedby="form-note">
+        <input type="hidden" name="form-name" value="estimate">
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <h2 class="form__title">Request an estimate</h2>
         <div class="field">
           <label for="f-name">Name</label>
@@ -131,13 +134,13 @@
           <p class="hint" id="details-hint">What you want to change, rough size, and timing if you know it.</p>
         </div>
         <p class="form__error" id="form-error" role="alert" hidden></p>
-        <button class="btn btn--accent btn--block" type="submit">Open email inquiry</button>
+        <button class="btn btn--accent btn--block" type="submit" id="estimate-go">Send request</button>
         <div class="form__note" id="form-note">
-          <p><strong>How this works:</strong> the button opens your email app with your inquiry filled in. Nothing is sent until you press send there.</p>
+          <p><strong>How this works:</strong> your request goes straight to Kyle. You’ll see a confirmation here once it’s sent.</p>
           <p>No email app? Write to <a href="mailto:kylethorsness10@gmail.com">kylethorsness10@gmail.com</a> or call <a href="tel:+15418293803">541-829-3803</a>.</p>
         </div>
         <div class="form__status" id="form-status" role="status" aria-live="polite" hidden>
-          <p><strong>Your email app should now be open with your inquiry.</strong> Please press send there to deliver it. If nothing opened, <button type="button" class="link-btn" id="copy-inquiry">copy your inquiry</button> and email it to <a href="mailto:kylethorsness10@gmail.com">kylethorsness10@gmail.com</a>.</p>
+          <p class="form__sent" hidden><strong>Sent. Thank you!</strong> Kyle has your request and will get back to you.</p><p class="form__fallback" hidden><strong>We couldn’t send that automatically, so your email app should now be open with your request filled in.</strong> Please press send there. If nothing opened, <button type="button" class="link-btn" id="copy-inquiry">copy your inquiry</button> and email it to <a href="mailto:kylethorsness10@gmail.com">kylethorsness10@gmail.com</a>.</p>
         </div>
       </form>
     </div>
@@ -186,6 +189,6 @@
     <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
-<script src="/assets/js/site.js?v=3905938746" defer></script>
+<script src="/assets/js/site.js?v=73e0b234b1" defer></script>
 </body>
 </html>

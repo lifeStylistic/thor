@@ -1,0 +1,179 @@
+---
+title: See Your Remodel | Free AI Design Concept | THOR Construction
+description: Upload a photo of your bathroom or kitchen and see an AI design concept of your own room in about 30 seconds, then send it to THOR Construction in Corvallis, Oregon for an estimate.
+path: /visualize/
+nav: visualize
+mobilebar: yes
+pagescript: /assets/js/visualize.js
+---
+
+  <section class="page-hero page-hero--plain page-hero--viz" aria-labelledby="page-title">
+    <img class="page-hero__mark" src="/assets/brand/oregon-outline.png" width="284" height="225" alt="" aria-hidden="true">
+    <div class="wrap page-hero__content">
+      <p class="eyebrow" data-hero style="--hd:100ms">Free AI design concept</p>
+      <h1 class="page-hero__title" id="page-title">
+        <span class="line"><span class="line__inner" data-hero style="--hd:200ms">See your</span></span>
+        <span class="line"><span class="line__inner" data-hero style="--hd:310ms">remodel.</span></span>
+      </h1>
+      <p class="page-hero__lede" data-hero style="--hd:450ms">Upload a photo of your bathroom or kitchen, choose a style, and see a concept of your own room in about 30 seconds. Then send your favorite to Kyle for an estimate.</p>
+      <div class="hero__actions" data-hero style="--hd:580ms">
+        <a class="btn btn--accent" href="#studio">Start with a photo</a>
+        <a class="btn btn--ghost" href="#how">How it works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="studio" id="studio" aria-label="Create your design concept">
+    <div class="wrap studio__grid">
+      <form class="studio__panel float-tile float-tile--card" id="viz-form" novalidate>
+        <fieldset class="studio__step">
+          <legend><span class="studio__num">1</span> Your photo</legend>
+          <label class="drop" for="viz-file">
+            <input type="file" id="viz-file" name="photo" accept="image/*" class="drop__input">
+            <span class="drop__empty">
+              <span class="drop__icon" aria-hidden="true">＋</span>
+              <strong>Choose a photo of your room</strong>
+              <small>Stand in a corner and fit in as much of the room as you can. Daylight works best.</small>
+            </span>
+            <img class="drop__preview" alt="Your uploaded photo" hidden>
+          </label>
+          <button type="button" class="link-btn drop__change" hidden>Choose a different photo</button>
+        </fieldset>
+
+        <fieldset class="studio__step">
+          <legend><span class="studio__num">2</span> Room</legend>
+          <div class="chips" role="radiogroup">
+            <label class="chip"><input type="radio" name="room" value="bathroom" checked><span>Bathroom</span></label>
+            <label class="chip"><input type="radio" name="room" value="kitchen"><span>Kitchen</span></label>
+            <label class="chip"><input type="radio" name="room" value="living"><span>Living space</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="studio__step">
+          <legend><span class="studio__num">3</span> Style</legend>
+          <div class="styles">
+            <label class="style-card"><input type="radio" name="style" value="warm-modern" checked><span><strong>Warm modern</strong><small>White oak, warm whites, soft matte finishes</small></span></label>
+            <label class="style-card"><input type="radio" name="style" value="classic"><span><strong>Classic</strong><small>Shaker cabinets, subway or marble-look tile</small></span></label>
+            <label class="style-card"><input type="radio" name="style" value="farmhouse"><span><strong>Modern farmhouse</strong><small>Painted cabinets, wood accents, handmade tile</small></span></label>
+            <label class="style-card"><input type="radio" name="style" value="spa"><span><strong>Calm spa</strong><small>Light stone, minimal hardware, soft lighting</small></span></label>
+            <label class="style-card"><input type="radio" name="style" value="northwest"><span><strong>Pacific Northwest</strong><small>Warm wood, slate, deep green and charcoal</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="studio__step">
+          <legend><span class="studio__num">4</span> Finishes <span class="opt">(optional)</span></legend>
+          <div class="field-row field-row--3">
+            <div class="field">
+              <label for="viz-cabinet">Cabinets / vanity</label>
+              <select id="viz-cabinet" name="cabinet">
+                <option value="keep">Style default</option><option value="white">White</option><option value="wood">Natural wood</option><option value="green">Deep green</option><option value="charcoal">Charcoal</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="viz-tile">Tile</label>
+              <select id="viz-tile" name="tile">
+                <option value="keep">Style default</option><option value="light">Light</option><option value="mid">Mid-tone</option><option value="dark">Dark</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="viz-metal">Fixtures</label>
+              <select id="viz-metal" name="metal">
+                <option value="keep">Style default</option><option value="black">Matte black</option><option value="brass">Brushed brass</option><option value="chrome">Chrome</option><option value="nickel">Brushed nickel</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="viz-notes">Anything else? <span class="opt">(optional)</span></label>
+            <input id="viz-notes" name="notes" maxlength="200" placeholder="e.g. walk-in shower, floating vanity">
+          </div>
+        </fieldset>
+
+        <div class="hp" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></div>
+        <p class="form__error" id="viz-error" role="alert" hidden></p>
+        <button class="btn btn--accent btn--block" type="submit" id="viz-go">Create my concept</button>
+        <p class="hint studio__privacy">Your photo is sent to Google’s Gemini AI to create the concept. This site doesn’t keep it unless you choose to send it to Kyle. Each concept is an AI illustration for inspiration, not a design or a quote.</p>
+      </form>
+
+      <div class="studio__stage" aria-live="polite">
+        <div class="stage__empty float-tile float-tile--glass-dark" id="viz-empty">
+          <p class="eyebrow">Your concept appears here</p>
+          <p>Add a photo and choose a style. In about 30 seconds you’ll see a before-and-after of your own room.</p>
+        </div>
+
+        <div class="stage__loading float-tile float-tile--glass-dark" id="viz-loading" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <p class="stage__msg" id="viz-msg">Studying your room…</p>
+          <p class="hint">This usually takes 15 to 40 seconds.</p>
+        </div>
+
+        <div class="stage__result" id="viz-result" hidden>
+          <p class="stage__demo" id="viz-demo" hidden><strong>Preview mode:</strong> the AI isn’t connected yet, so this shows how a result will appear.</p>
+          <figure class="compare float-tile float-tile--img">
+            <div class="compare__frame" id="viz-compare">
+              <img class="compare__after" id="viz-after" alt="AI design concept of your remodeled room">
+              <div class="compare__before-wrap"><img class="compare__before" id="viz-before" alt="Your room today"></div>
+              <span class="compare__label compare__label--before">Today</span>
+              <span class="compare__label compare__label--after">AI concept</span>
+              <span class="compare__handle" aria-hidden="true"></span>
+              <input class="compare__range" id="viz-range" type="range" min="0" max="100" value="50" aria-label="Slide to compare your room today with the AI concept">
+            </div>
+          </figure>
+          <p class="stage__note">AI concept for inspiration only. It is not a design, a quote or a guarantee. What’s possible depends on your home’s structure, plumbing and wiring; Kyle will confirm.</p>
+          <div class="stage__actions">
+            <button class="btn btn--accent" type="button" id="viz-send-open">Send this to Kyle</button>
+            <button class="btn btn--ghost" type="button" id="viz-again">Try another style</button>
+            <a class="btn btn--ghost" id="viz-download" download="thor-design-concept.jpg" href="#">Download</a>
+          </div>
+          <p class="hint stage__remaining" id="viz-remaining" hidden></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="send" id="send" aria-labelledby="send-title" hidden>
+    <div class="wrap send__grid">
+      <div>
+        <p class="eyebrow">Next step</p>
+        <h2 class="display" id="send-title"><span class="line"><span class="line__inner">Send it to Kyle.</span></span></h2>
+        <p class="send__copy">Kyle will see your photo, the concept and your notes, and get back to you about what it would take.</p>
+        <img class="send__thumb" id="send-thumb" alt="Your selected concept" width="320" height="240">
+      </div>
+      <form class="form" id="send-form" name="ai-concept" novalidate>
+        <h3 class="form__title">Request an estimate</h3>
+        <div class="field"><label for="s-name">Name</label><input id="s-name" name="name" autocomplete="name" required></div>
+        <div class="field-row">
+          <div class="field"><label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="s-phone">Phone <span class="opt">(optional)</span></label><input id="s-phone" name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="field"><label for="s-location">Project location <span class="opt">(optional)</span></label><input id="s-location" name="location" autocomplete="address-level2" placeholder="e.g. Corvallis"></div>
+        <div class="field"><label for="s-message">Notes for Kyle <span class="opt">(optional)</span></label><textarea id="s-message" name="message" rows="4" placeholder="Timing, budget range, anything you’d change about the concept"></textarea></div>
+        <label class="check"><input type="checkbox" id="s-consent" required> <span>Send my photo and the AI concept to THOR Construction with this request.</span></label>
+        <p class="form__error" id="send-error" role="alert" hidden></p>
+        <button class="btn btn--accent btn--block" type="submit" id="send-go">Send to Kyle</button>
+        <div class="form__status" id="send-ok" role="status" hidden><p><strong>Sent. Thank you!</strong> Kyle has your photo, the concept and your details, and will be in touch.</p></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 class="display" id="how-title"><span class="line"><span class="line__inner" data-reveal="line">How it works</span></span></h2>
+      <ol class="principles__list how__list" role="list">
+        <li class="float-tile float-tile--card" data-reveal="float"><span class="step__num" aria-hidden="true">01</span><h3>Snap your room</h3><p>A clear photo from a corner, with the lights on or good daylight, gives the best result.</p></li>
+        <li class="float-tile float-tile--card" data-reveal="float"><span class="step__num" aria-hidden="true">02</span><h3>Pick a style</h3><p>Choose a look and a few finishes. The AI keeps your room’s layout, walls and windows and changes the surfaces.</p></li>
+        <li class="float-tile float-tile--card" data-reveal="float"><span class="step__num" aria-hidden="true">03</span><h3>Talk it through</h3><p>Send the concept you like to Kyle. He’ll tell you what’s realistic for your home and what it would take.</p></li>
+      </ol>
+      <dl class="faq" data-reveal="up">
+        <div><dt>Does it cost anything?</dt><dd>No. Concepts are free, up to three a day.</dd></div>
+        <div><dt>Is my photo stored?</dt><dd>Only if you send it to Kyle. Otherwise it’s used once to create your concept and then deleted.</dd></div>
+        <div><dt>Is the concept a real design?</dt><dd>No. It’s an AI illustration to help you picture options. Real plans depend on what’s behind the walls, which Kyle checks in person.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Netlify Forms: static definition so Netlify can receive the AI concept requests (files included) -->
+  <form name="ai-concept" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
+    <input name="bot-field"><input name="name"><input name="email"><input name="phone"><input name="location">
+    <textarea name="message"></textarea><input name="room"><input name="style"><input name="finishes">
+    <input type="file" name="original"><input type="file" name="concept">
+  </form>

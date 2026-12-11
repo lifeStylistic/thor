@@ -31,7 +31,9 @@ hero: exterior-dusk
         <p class="contact__tip" data-hero style="--hd:820ms">Not sure what to include? <a href="/planning/">Here’s a quick guide.</a></p>
       </div>
 
-      <form class="form" id="estimate" novalidate data-hero-float aria-describedby="form-note">
+      <form class="form" id="estimate" name="estimate" method="POST" action="/contact/" data-netlify="true" netlify-honeypot="bot-field" novalidate data-hero-float aria-describedby="form-note">
+        <input type="hidden" name="form-name" value="estimate">
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <h2 class="form__title">Request an estimate</h2>
         <div class="field">
           <label for="f-name">Name</label>
@@ -71,13 +73,13 @@ hero: exterior-dusk
           <p class="hint" id="details-hint">What you want to change, rough size, and timing if you know it.</p>
         </div>
         <p class="form__error" id="form-error" role="alert" hidden></p>
-        <button class="btn btn--accent btn--block" type="submit">Open email inquiry</button>
+        <button class="btn btn--accent btn--block" type="submit" id="estimate-go">Send request</button>
         <div class="form__note" id="form-note">
-          <p><strong>How this works:</strong> the button opens your email app with your inquiry filled in. Nothing is sent until you press send there.</p>
+          <p><strong>How this works:</strong> your request goes straight to Kyle. You’ll see a confirmation here once it’s sent.</p>
           <p>No email app? Write to <a href="mailto:kylethorsness10@gmail.com">kylethorsness10@gmail.com</a> or call <a href="tel:+15418293803">541-829-3803</a>.</p>
         </div>
         <div class="form__status" id="form-status" role="status" aria-live="polite" hidden>
-          <p><strong>Your email app should now be open with your inquiry.</strong> Please press send there to deliver it. If nothing opened, <button type="button" class="link-btn" id="copy-inquiry">copy your inquiry</button> and email it to <a href="mailto:kylethorsness10@gmail.com">kylethorsness10@gmail.com</a>.</p>
+          <p class="form__sent" hidden><strong>Sent. Thank you!</strong> Kyle has your request and will get back to you.</p><p class="form__fallback" hidden><strong>We couldn’t send that automatically, so your email app should now be open with your request filled in.</strong> Please press send there. If nothing opened, <button type="button" class="link-btn" id="copy-inquiry">copy your inquiry</button> and email it to <a href="mailto:kylethorsness10@gmail.com">kylethorsness10@gmail.com</a>.</p>
         </div>
       </form>
     </div>

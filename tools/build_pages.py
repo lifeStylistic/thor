@@ -19,6 +19,7 @@ Each page file starts with a front-matter block:
   herow: 800,1280,1920        (hero image widths to preload; default up to 2560)
   ctaimg: whole-home          (background photo for the closing call to action)
   endscript: https://...      (one external script added once at the end of <body>)
+  pagescript: /assets/js/x.js (a page-specific script, version-tagged like site.js)
   ---
 
 Insert a shared partial anywhere with  [[include reviews]]
@@ -140,6 +141,8 @@ def main():
         if "data-lightbox" in body:
             html += part["lightbox"]
         html += '<script src="/assets/js/site.js" defer></script>\n'
+        if meta.get("pagescript"):
+            html += f'<script src="{meta["pagescript"]}" defer></script>\n'
         if meta.get("endscript"):
             # A third-party script (e.g. Instagram embed.js), included once at the very end of the page.
             html += f'<script async src="{meta["endscript"]}"></script>\n'
@@ -148,7 +151,7 @@ def main():
         # Cache-busting: version the stylesheet and script by content, so browsers
         # fetch a fresh copy as soon as either changes (they are cached for a week).
         html = html.replace('href="/assets/css/site.css"', f'href="/assets/css/site.css?v={asset_ver("assets/css/site.css")}"')
-        html = html.replace('src="/assets/js/site.js"', f'src="/assets/js/site.js?v={asset_ver("assets/js/site.js")}"')
+        html = re.sub(r'src="/assets/js/([\w-]+)\.js"', lambda m: f'src="/assets/js/{m.group(1)}.js?v={asset_ver("assets/js/" + m.group(1) + ".js")}"', html)
         html = render(html)
         out = ROOT / ("index.html" if path == "/" else ("404.html" if page.stem == "404" else path.strip("/") + "/index.html"))
         out.parent.mkdir(parents=True, exist_ok=True)
