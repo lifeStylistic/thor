@@ -29,6 +29,10 @@ Supplied by the site owner in December 2026 as THOR Construction's own work. Sav
 
 The phone photos are about 1500 px wide, so the largest size served is 1440 px. Higher-resolution originals from Kyle's camera roll would sharpen the full-screen banners.
 
+## Owner photo
+
+`kyle-portrait.jpg` (About page, "Meet Kyle") and `kyle-avatar.jpg` (Home owner card) are crops of a photo of Kyle supplied by the site owner in December 2026, saved without camera metadata. Swap in a newer or on-the-job photo any time using the same file names.
+
 ## Photography: illustrative (AI-generated)
 
 **None of these images shows a THOR Construction project.** They remain only where no real photo exists yet (fencing, painting, mood-board and background images). They were generated with Canva's AI image generator (via the Canva connector, December 2026) as photorealistic *design inspiration*, and every placement on the site is labeled "Illustrative image" or carries a section-level disclaimer. Canva's terms let the account holder use AI-generated output commercially. Check the current terms for the Canva account that generated them before launch.
