@@ -118,6 +118,7 @@ export async function callGemini({ prompt, imageB64, mime = 'image/jpeg' }) {
 export function friendlyError(e) {
   const s = e?.status;
   if (s === 429) return 'Our design assistant is busy right now. Please try again in a few minutes.';
+  if (s === 402 || s === 403 || s === 401) return 'Our design assistant is temporarily unavailable. Please send your photo to Kyle directly, or try again later.';
   if (s === 400 && /safety|block/i.test(e.message || '')) return 'That photo could not be used. Please try a clear photo of the room without people in it.';
   return 'Something went wrong creating your concept. Please try again, or send your photo to Kyle directly.';
 }
