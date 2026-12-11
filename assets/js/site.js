@@ -89,45 +89,28 @@
 
   /* ---------- Header + mobile bar ---------- */
   var header = document.querySelector('.site-header');
-  var hero = document.querySelector('.hero');
-  var contact = document.getElementById('contact');
+  var hero = document.querySelector('.hero, .page-hero');
   var bar = document.getElementById('mobile-bar');
-  var contactVisible = false;
+  var ctaBand = document.querySelector('.cta-band');
+  var ctaVisible = false;
 
   function onScroll() {
     var y = window.scrollY;
     header.classList.toggle('is-solid', y > 40);
     if (bar) {
       var pastHero = hero ? y > hero.offsetHeight * 0.6 : y > 400;
-      bar.classList.toggle('is-visible', pastHero && !contactVisible);
+      bar.classList.toggle('is-visible', pastHero && !ctaVisible);
     }
   }
-  if (contact && 'IntersectionObserver' in window) {
+  // Hide the floating bar while the page's own call to action is on screen.
+  if (bar && ctaBand && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
-      contactVisible = entries[0].isIntersecting;
+      ctaVisible = entries[0].isIntersecting;
       onScroll();
-    }, { threshold: 0.05 }).observe(contact);
+    }, { threshold: 0.05 }).observe(ctaBand);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-
-  // Highlight current section in nav
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav__menu a[href^="#"]:not(.btn)'));
-  if ('IntersectionObserver' in window) {
-    var sectionObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach(function (a) {
-          if (a.getAttribute('href') === '#' + entry.target.id) a.setAttribute('aria-current', 'true');
-          else a.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    navLinks.forEach(function (a) {
-      var s = document.querySelector(a.getAttribute('href'));
-      if (s) sectionObs.observe(s);
-    });
-  }
 
   /* ---------- Mobile menu ---------- */
   var nav = document.querySelector('.nav');
@@ -160,11 +143,14 @@
   });
   window.matchMedia('(min-width: 900px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
 
-  /* ---------- Service links preselect the form ---------- */
+  /* ---------- Service links (/contact/?service=...) preselect the form ---------- */
   var serviceSelect = document.getElementById('f-service');
-  document.querySelectorAll('[data-service]').forEach(function (a) {
-    a.addEventListener('click', function () { serviceSelect.value = a.getAttribute('data-service'); });
-  });
+  if (serviceSelect) {
+    var wanted = new URLSearchParams(location.search).get('service');
+    if (wanted) {
+      Array.prototype.forEach.call(serviceSelect.options, function (o) { if (o.value === wanted) serviceSelect.value = wanted; });
+    }
+  }
 
   /* ---------- Lightbox ---------- */
   var lb = document.getElementById('lightbox');
@@ -220,60 +206,62 @@
 
   /* ---------- Inquiry form (opens the visitor's email app) ---------- */
   var form = document.getElementById('estimate');
-  var errorBox = document.getElementById('form-error');
-  var statusBox = document.getElementById('form-status');
-  var lastBody = '';
+  if (form) {
+    var errorBox = document.getElementById('form-error');
+    var statusBox = document.getElementById('form-status');
+    var lastBody = '';
 
-  function buildBody(f) {
-    return [
-      'Name: ' + f.get('name'),
-      'Email: ' + f.get('email'),
-      'Phone: ' + (f.get('phone') || '-'),
-      'Service: ' + f.get('service'),
-      'Project location: ' + (f.get('location') || '-'),
-      '',
-      'Project details:',
-      f.get('details')
-    ].join('\n');
-  }
+    function buildBody(f) {
+      return [
+        'Name: ' + f.get('name'),
+        'Email: ' + f.get('email'),
+        'Phone: ' + (f.get('phone') || '-'),
+        'Service: ' + f.get('service'),
+        'Project location: ' + (f.get('location') || '-'),
+        '',
+        'Project details:',
+        f.get('details')
+      ].join('\n');
+    }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var invalid = [];
-    form.querySelectorAll('[required]').forEach(function (field) {
-      var ok = field.checkValidity();
-      field.setAttribute('aria-invalid', ok ? 'false' : 'true');
-      if (!ok) invalid.push(field);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var invalid = [];
+      form.querySelectorAll('[required]').forEach(function (field) {
+        var ok = field.checkValidity();
+        field.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        if (!ok) invalid.push(field);
+      });
+      if (invalid.length) {
+        var names = invalid.map(function (f) { return form.querySelector('label[for="' + f.id + '"]').childNodes[0].textContent.trim(); });
+        errorBox.textContent = 'Please complete: ' + names.join(', ') + '.';
+        errorBox.hidden = false;
+        invalid[0].focus();
+        return;
+      }
+      errorBox.hidden = true;
+      var f = new FormData(form);
+      lastBody = buildBody(f);
+      var subject = 'Estimate inquiry: ' + f.get('service') + ' (' + f.get('name') + ')';
+      // Show honest status first: the email is not sent until the visitor presses send.
+      statusBox.hidden = false;
+      window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lastBody);
     });
-    if (invalid.length) {
-      var names = invalid.map(function (f) { return form.querySelector('label[for="' + f.id + '"]').childNodes[0].textContent.trim(); });
-      errorBox.textContent = 'Please complete: ' + names.join(', ') + '.';
-      errorBox.hidden = false;
-      invalid[0].focus();
-      return;
-    }
-    errorBox.hidden = true;
-    var f = new FormData(form);
-    lastBody = buildBody(f);
-    var subject = 'Estimate inquiry: ' + f.get('service') + ' (' + f.get('name') + ')';
-    // Show honest status first: the email is not sent until the visitor presses send.
-    statusBox.hidden = false;
-    window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lastBody);
-  });
-  form.addEventListener('input', function (e) {
-    if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) e.target.setAttribute('aria-invalid', 'false');
-  });
+    form.addEventListener('input', function (e) {
+      if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) e.target.setAttribute('aria-invalid', 'false');
+    });
 
-  var copyBtn = document.getElementById('copy-inquiry');
-  copyBtn.addEventListener('click', function () {
-    var text = 'To: ' + EMAIL + '\n\n' + lastBody;
-    var done = function () { copyBtn.textContent = 'copied'; setTimeout(function () { copyBtn.textContent = 'copy your inquiry'; }, 2500); };
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done, function () { window.prompt('Copy your inquiry:', text); });
-    } else {
-      window.prompt('Copy your inquiry:', text);
-    }
-  });
+    var copyBtn = document.getElementById('copy-inquiry');
+    copyBtn.addEventListener('click', function () {
+      var text = 'To: ' + EMAIL + '\n\n' + lastBody;
+      var done = function () { copyBtn.textContent = 'copied'; setTimeout(function () { copyBtn.textContent = 'copy your inquiry'; }, 2500); };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () { window.prompt('Copy your inquiry:', text); });
+      } else {
+        window.prompt('Copy your inquiry:', text);
+      }
+    });
+  }
 
   /* ---------- Footer year ---------- */
   var year = document.getElementById('year');

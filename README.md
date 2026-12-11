@@ -1,6 +1,18 @@
 # THOR Construction website
 
-Static, single-page site for THOR Construction (Corvallis, Oregon): plain HTML, CSS and a small vanilla JS file. No framework and no build step is needed to serve it. Deploy the repository root as-is to any static host.
+Static, multi-page site for THOR Construction (Corvallis, Oregon): plain HTML, CSS and a small vanilla JS file. Deploy the repository root to any static host. The built pages are committed, so no build step runs on the host.
+
+| Page | URL | Source |
+|---|---|---|
+| Home | `/` | `src/pages/index.html` |
+| Services | `/services/` | `src/pages/services.html` |
+| Inspiration | `/inspiration/` | `src/pages/inspiration.html` |
+| About | `/about/` | `src/pages/about.html` |
+| Plan your project | `/planning/` | `src/pages/planning.html` |
+| Contact | `/contact/` | `src/pages/contact.html` |
+| Not found | `/404.html` | `src/pages/404.html` |
+
+Old single-page links such as `/#contact` redirect to the matching page.
 
 ## Preview locally
 
@@ -8,15 +20,26 @@ Static, single-page site for THOR Construction (Corvallis, Oregon): plain HTML, 
 python3 -m http.server 8080
 ```
 
-Then open http://localhost:8080.
+Then open http://localhost:8080. Pages use root-relative links (`/services/`), so open them through a server rather than as files.
 
-## Where things live
+## Editing
+
+1. Edit the page in `src/pages/`, or a shared piece (head, header, footer, closing call to action) in `src/partials/`.
+2. Rebuild the pages: `python3 tools/build_pages.py`
+3. If you referenced a new image size, rebuild images: `python3 tools/build_images.py`
+
+Do not edit the generated `index.html`, `*/index.html` or `404.html` directly: the next build overwrites them.
+
+Images in page sources are written as a shortcode, which becomes a responsive `<picture>`:
+
+```
+[[img name="bathroom" w="640,1024,1600" sizes="(min-width: 1024px) 40vw, 100vw" alt="Describe the photo"]]
+```
 
 | What | Where |
 |---|---|
-| Page content and copy | `index.html` (sections are marked `A. OPENING` … `F. CONTACT`) |
-| Colors, type scale, spacing, motion timing | `:root` at the top of `assets/css/site.css` |
-| Scroll reveals, menu, lightbox, inquiry form | `assets/js/site.js` |
+| Colors, type scale, spacing, radii, motion timing | `:root` at the top of `assets/css/site.css` |
+| Scroll reveals, parallax, menu, lightbox, inquiry form | `assets/js/site.js` |
 | Photo masters | `assets/img/src/` |
 | Generated responsive images | `assets/img/` (do not edit by hand) |
 | Image sources and licenses | `ASSETS.md` |
@@ -25,9 +48,9 @@ Then open http://localhost:8080.
 
 1. Put the new master in `assets/img/src/` with the same base name (for example `hero-kitchen.jpg`). Use 2400–3200 px wide where possible.
 2. Run `python3 tools/build_images.py` (needs Pillow 11 or newer: `pip install pillow`).
-3. Update the `alt` text in `index.html`. If it is real THOR work, remove the "Illustrative image" tag for that photo and update `ASSETS.md`.
+3. Update the `alt` text in the page source and rebuild the pages. If it is real THOR work, remove the "Illustrative image" tag for that photo and update `ASSETS.md`.
 
-To use a new photo name, reference it in `index.html` as `assets/img/<name>-<width>.<avif|webp|jpg>` and run the script. It creates whatever the HTML references.
+To use a new photo name, reference it with the `[[img ...]]` shortcode, build the pages, then run the image script. It creates whatever the pages reference.
 
 ## Motion and layering
 
@@ -40,7 +63,7 @@ Elements animate when they carry a `data-reveal` attribute:
 - `image`: photo unmasks from a rounded inset while settling from a slight zoom
 - `float`: floating tile rises, scales and straightens into place
 
-Siblings stagger automatically (`--stagger`, 100 ms). Entrances replay when a visitor scrolls back up past a section and down into it again. Content above the viewport is never hidden.
+Each page also crossfades into the next on navigation (View Transitions, in browsers that support it). Siblings stagger automatically (`--stagger`, 100 ms). Entrances replay when a visitor scrolls back up past a section and down into it again. Content above the viewport is never hidden.
 
 Floating tiles and parallax:
 

@@ -4,7 +4,7 @@
 Usage:  python3 tools/build_images.py
 
 Reads every reference like  assets/img/<name>-<width>.<avif|webp|jpg>  in
-index.html, then creates that file from the master  assets/img/src/<name>.(png|jpg).
+the site's built HTML pages, then creates that file from the master  assets/img/src/<name>.(png|jpg).
 To replace a photograph, drop a new master with the same name into
 assets/img/src/ and run this script again.
 
@@ -54,7 +54,8 @@ def load_master(name):
 
 
 def main():
-    html = (ROOT / "index.html").read_text()
+    pages = [p for p in ROOT.rglob("*.html") if "src" not in p.relative_to(ROOT).parts[:1] and "node_modules" not in p.parts]
+    html = "\n".join(p.read_text() for p in pages)
     refs = sorted(set(re.findall(r"assets/img/([a-z0-9-]+?)-(\d+)\.(avif|webp|jpg)", html)))
     masters = {}
     sizes = {}
