@@ -1025,3 +1025,24 @@ main { overflow-x: clip; }
 .owner-card__name { font-size: 1.5rem; }
 .about__float { width: min(17rem, 70%); }
 .owner { scroll-margin-top: var(--header-h); }
+
+/* ---------- Header: blur lives on a background layer, not the header itself ----------
+   backdrop-filter on .site-header made it the containing block for the fixed,
+   full-screen mobile menu, so after scrolling the menu shrank to the header's
+   height and its links spilled over the page. */
+.site-header.is-solid { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.site-header::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: rgba(20, 20, 19, .94); border-bottom: 1px solid var(--line-dark);
+  opacity: 0; transition: opacity 250ms var(--ease-ui);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .site-header::after { background: rgba(20, 20, 19, .82); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+}
+.site-header.is-solid::after { opacity: 1; }
+.site-header.is-solid { border-bottom-color: transparent; }
+@media (max-width: 899px) {
+  .brand { position: relative; z-index: 2; }
+  .nav__menu { overflow-y: auto; overscroll-behavior: contain; justify-content: flex-start; padding-top: calc(var(--header-h) + 3rem); }
+  .nav.is-open .nav__menu { background: var(--ink); }
+}
