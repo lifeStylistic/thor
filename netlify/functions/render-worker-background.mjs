@@ -15,7 +15,7 @@ export default async (req) => {
     await s.setJSON(`jobs/${id}/status`, { state: 'done', at: Date.now() });
   } catch (e) {
     console.error('render failed', e?.status, e?.message);
-    await s.setJSON(`jobs/${id}/status`, { state: 'error', message: friendlyError(e), at: Date.now() });
+    await s.setJSON(`jobs/${id}/status`, { state: 'error', message: friendlyError(e), detail: `${e?.status || ''} ${String(e?.message || '').slice(0, 300)}`, at: Date.now() });
   } finally {
     await s.delete(`jobs/${id}/input`); // the homeowner's photo is not kept
   }
