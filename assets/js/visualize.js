@@ -141,12 +141,47 @@
     probe.onload = function () { compare.style.aspectRatio = probe.naturalWidth + ' / ' + probe.naturalHeight; };
     probe.src = photo;
     before.src = photo; after.src = img;
-    download.href = img;
-    download.setAttribute('download', 'thor-design-concept.' + (/^data:image\/png/.test(img) ? 'png' : 'jpg'));
     range.value = 50; setSplit(50);
     setStage('result');
     result.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+
+  // ---------- Save image ----------
+  // iPhone/iPad: open the share sheet (Save Image → Photos). Computers: download the file.
+  // Fallback: show the image full-screen with "press and hold → Save to Photos".
+  function dataUrlToFile(dataUrl, name) {
+    var parts = dataUrl.split(','), mime = (/data:([^;]+)/.exec(parts[0]) || [])[1] || 'image/jpeg';
+    var bin = atob(parts[1]), arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    var ext = mime === 'image/png' ? 'png' : 'jpg';
+    return new File([arr], name + '.' + ext, { type: mime });
+  }
+  var saveView = $('viz-saveview');
+  function showSaveView() {
+    $('viz-saveimg').src = concept;
+    saveView.hidden = false; document.body.classList.add('menu-open');
+    $('viz-saveclose').focus();
+  }
+  $('viz-saveclose').addEventListener('click', function () { saveView.hidden = true; document.body.classList.remove('menu-open'); download.focus(); });
+  saveView.addEventListener('click', function (e) { if (e.target === saveView) $('viz-saveclose').click(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !saveView.hidden) $('viz-saveclose').click(); });
+
+  download.addEventListener('click', function () {
+    if (!concept) return;
+    var file = dataUrlToFile(concept, 'thor-design-concept');
+    var isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (isTouch && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: 'My THOR design concept' }).catch(function (err) {
+        if (!err || err.name !== 'AbortError') showSaveView();
+      });
+      return;
+    }
+    if (isTouch) { showSaveView(); return; }
+    var url = URL.createObjectURL(file);
+    var a = document.createElement('a'); a.href = url; a.download = file.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  });
 
   $('viz-again').addEventListener('click', function () {
     form.querySelector('.styles').scrollIntoView({ behavior: 'smooth', block: 'center' });

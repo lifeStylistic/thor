@@ -1129,3 +1129,8 @@ main { overflow-x: clip; }
 .faq > div { padding: var(--s-3) 0; border-top: 1px solid var(--line-light); }
 .faq dt { font-family: var(--font-display); font-stretch: 106%; font-weight: 700; font-size: 1.125rem; margin-bottom: .35rem; }
 .faq dd { color: var(--muted-dark); }
+
+/* Save-image view (fallback for phones without the share sheet) */
+.saveview { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; align-content: center; gap: var(--s-3); padding: var(--s-4) var(--gutter); background: rgba(10, 10, 9, .94); color: var(--paper); text-align: center; }
+.saveview__img { max-width: 100%; max-height: 70vh; max-height: 70dvh; width: auto; height: auto; border-radius: var(--r-md); -webkit-touch-callout: default; user-select: auto; }
+.saveview__tip { font-size: 1.0625rem; max-width: 22rem; }
