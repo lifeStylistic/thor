@@ -30,6 +30,10 @@ Do not caption these as THOR work, add locations or client names to them, or use
 
 Responsive AVIF / WebP / JPEG files in `assets/img/` are generated from these masters by `tools/build_images.py`.
 
+## Reviews
+
+Quotes on the Home, About and Contact pages are verbatim excerpts from public Google reviews of THOR Construction, as shown at https://reviews.birdeye.com/thor-construction-170386295416465 (read December 2026: 5.0 average, 17 Google reviews). Reviewers are shown by first name and last initial. Update the rating and count in `src/partials/reviews.html`, `src/pages/index.html`, `src/pages/about.html` and `src/pages/contact.html` as new reviews arrive. Out of courtesy, consider letting quoted reviewers know, or asking before featuring them.
+
 ## Fonts
 
 | File | License |

@@ -20,6 +20,8 @@ Each page file starts with a front-matter block:
   ctaimg: whole-home          (background photo for the closing call to action)
   ---
 
+Insert a shared partial anywhere with  [[include reviews]]
+
 Inside pages, write images as a shortcode:
 
   [[img name="bathroom" w="640,1024,1600" sizes="(min-width: 1024px) 40vw, 100vw" alt="..."]]
@@ -132,6 +134,7 @@ def main():
         if "data-lightbox" in body:
             html += part["lightbox"]
         html += '<script src="/assets/js/site.js" defer></script>\n</body>\n</html>\n'
+        html = re.sub(r"\[\[include (\w+)\]\]", lambda m: part[m.group(1)], html)
         html = render(html)
         out = ROOT / ("index.html" if path == "/" else ("404.html" if page.stem == "404" else path.strip("/") + "/index.html"))
         out.parent.mkdir(parents=True, exist_ok=True)
