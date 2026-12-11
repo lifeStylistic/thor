@@ -25,6 +25,10 @@ python3 -m http.server 8080
 
 Then open http://localhost:8080. Pages use root-relative links (`/services/`), so open them through a server rather than as files.
 
+## Site address
+
+`SITE` at the top of `tools/build_pages.py` sets the address used for canonical links, share previews and search data. It is currently `https://thorconstruction.netlify.app`. When thorconstructionremodel.com is connected to Netlify, change it to `https://thorconstructionremodel.com`, rebuild the pages and publish. Until then phones would share the old site's address.
+
 ## Editing
 
 1. Edit the page in `src/pages/`, or a shared piece (head, header, footer, closing call to action) in `src/partials/`.

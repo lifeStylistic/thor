@@ -42,7 +42,11 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
-SITE = "https://thorconstructionremodel.com"
+# The site's official public address, used for canonical links, sharing previews and
+# search-engine data. Phones share THIS address, so it must be the address that shows
+# the new site. When thorconstructionremodel.com is pointed at Netlify, change it to
+# "https://thorconstructionremodel.com" and rebuild.
+SITE = "https://thorconstruction.netlify.app"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_images import CROPS  # noqa: E402
 
@@ -127,7 +131,8 @@ def main():
                     .replace("{{canonical}}", SITE + path)
                     .replace("{{preload}}", preload)
                     .replace("{{og_image}}", og)
-                    .replace("{{robots}}", robots))
+                    .replace("{{robots}}", robots)
+                    .replace("{{site}}", SITE))
         header = part["header"]
         nav = meta.get("nav")
         if nav:
