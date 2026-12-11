@@ -974,3 +974,29 @@ main { overflow-x: clip; }
 .page-hero--work .page-hero__shade { background: linear-gradient(90deg, rgba(12, 12, 11, .88) 0%, rgba(12, 12, 11, .6) 50%, rgba(12, 12, 11, .25) 100%), linear-gradient(0deg, rgba(12, 12, 11, .75), rgba(12, 12, 11, 0) 60%); }
 /* Phone photos of real work: a touch of lift so they read under the dark banner overlay */
 .page--index .hero__media img, .page-hero--work .page-hero__media img { filter: brightness(1.12) saturate(1.06); }
+
+/* ==========================================================================
+   iOS Safari layering fix
+   Photo layers behind text used negative z-index. On iPhone, a moving
+   (animated or parallax) photo layer can then be drawn ON TOP of the text
+   and shading. Use positive, explicit layers instead: photo 0 < shade 1 < content 2.
+   ========================================================================== */
+.hero, .page-hero, .statement, .reviews, .cta-band, .planning, .principles, .contact, .ig { isolation: isolate; }
+.hero__media img, .page-hero__media img, .contact__media img { z-index: 0; }
+.statement__bg, .reviews__bg, .cta-band__bg, .planning__bg, .principles__bg, .ig__bg { z-index: 0; }
+.hero__shade, .page-hero__shade { z-index: 1; transform: translateZ(0); }
+.statement::after, .reviews::after, .cta-band::after, .planning::after, .principles::after, .contact::after { z-index: 1; transform: translateZ(0); }
+.hero__content, .page-hero__content, .statement__inner { z-index: 2; }
+.reviews__grid, .cta-band__inner, .contact__grid, .principles > .wrap, .ig > .wrap, .planning > .wrap { position: relative; z-index: 2; }
+.hero__floats, .page-hero__float, .page-hero__mark { z-index: 2; }
+.hero__credit, .contact__credit, .statement__credit { z-index: 3; }
+
+/* Phones: statement tiles sit in a row under the text (no drift, no overlap) */
+@media (max-width: 767px) {
+  .statement { padding-block: 4.5rem 3rem; }
+  .statement__inner { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); align-items: start; }
+  .statement__text { grid-column: 1 / -1; }
+  .statement .st-1, .statement .st-2 { position: relative; inset: auto; width: auto; transform: none !important; }
+  .statement .st-2 { margin-top: var(--s-5); }
+  .statement__credit { position: static; padding: var(--s-3) var(--gutter) 0; text-align: right; }
+}
