@@ -1,0 +1,30 @@
+# Netlify settings for the THOR Construction site.
+# The built pages are committed, so there is no build step: publish the repo root.
+[build]
+  publish = "."
+  command = ""
+
+# Source files, tools and full-size photo masters are not part of the public site.
+[[redirects]]
+  from = "/src/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/assets/img/src/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
