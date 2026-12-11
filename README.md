@@ -31,6 +31,8 @@ Then open http://localhost:8080. Pages use root-relative links (`/services/`), s
 2. Rebuild the pages: `python3 tools/build_pages.py`
 3. If you referenced a new image size, rebuild images: `python3 tools/build_images.py`
 
+The build also adds a version tag to the stylesheet and script links (`site.css?v=…`), so visitors' browsers always load the current styles. Always rebuild after editing `assets/css/site.css` or `assets/js/site.js`.
+
 Do not edit the generated `index.html`, `*/index.html` or `404.html` directly: the next build overwrites them.
 
 Images in page sources are written as a shortcode, which becomes a responsive `<picture>`:

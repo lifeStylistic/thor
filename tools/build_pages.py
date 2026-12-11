@@ -87,6 +87,11 @@ def img_shortcode(m):
     )
 
 
+def asset_ver(rel):
+    import hashlib
+    return hashlib.md5((ROOT / rel).read_bytes()).hexdigest()[:10]
+
+
 def render(text):
     return re.sub(r"\[\[img\s+(.*?)\]\]", img_shortcode, text, flags=re.S)
 
@@ -140,6 +145,10 @@ def main():
             html += f'<script async src="{meta["endscript"]}"></script>\n'
         html += '</body>\n</html>\n'
         html = re.sub(r"\[\[include (\w+)\]\]", lambda m: part[m.group(1)], html)
+        # Cache-busting: version the stylesheet and script by content, so browsers
+        # fetch a fresh copy as soon as either changes (they are cached for a week).
+        html = html.replace('href="/assets/css/site.css"', f'href="/assets/css/site.css?v={asset_ver("assets/css/site.css")}"')
+        html = html.replace('src="/assets/js/site.js"', f'src="/assets/js/site.js?v={asset_ver("assets/js/site.js")}"')
         html = render(html)
         out = ROOT / ("index.html" if path == "/" else ("404.html" if page.stem == "404" else path.strip("/") + "/index.html"))
         out.parent.mkdir(parents=True, exist_ok=True)

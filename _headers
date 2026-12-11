@@ -1,5 +1,20 @@
-/assets/*
+# CSS and JS are linked with a content version (?v=...) by tools/build_pages.py,
+# so a long cache is safe: any change gets a new URL.
+/assets/css/*
   Cache-Control: public, max-age=604800
+
+/assets/js/*
+  Cache-Control: public, max-age=604800
+
+/assets/fonts/*
+  Cache-Control: public, max-age=2592000
+
+# Photos keep their file names when replaced, so cache them for one day only.
+/assets/img/*
+  Cache-Control: public, max-age=86400
+
+/assets/brand/*
+  Cache-Control: public, max-age=86400
 
 /assets/img/src/*
   X-Robots-Tag: noindex
