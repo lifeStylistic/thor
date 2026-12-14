@@ -376,7 +376,8 @@ button { font: inherit; color: inherit; }
 }
 .gallery__cap span { display: block; font-size: .6875rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #e0a273; margin-bottom: .2rem; }
 .g-a, .g-f { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
-.g-b, .g-c, .g-d, .g-e, .g-g, .g-h { aspect-ratio: 4 / 5; }
+.g-b, .g-c, .g-d, .g-e { aspect-ratio: 4 / 5; }
+.g-h { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 .g-b img { object-position: 50% 45%; }
 .g-e img { object-position: 55% 55%; }
 
@@ -389,9 +390,7 @@ button { font: inherit; color: inherit; }
   .g-d { grid-column: 5 / 8; grid-row: 7 / 13; }
   .g-e { grid-column: 8 / 13; grid-row: 9 / 13; }
   .g-f { grid-column: 1 / 13; grid-row: 13 / 21; }
-  .g-g { grid-column: 1 / 6; grid-row: 21 / 29; }
-  .g-h { grid-column: 6 / 13; grid-row: 21 / 29; }
-  .g-g img { object-position: 50% 60%; }
+  .g-h { grid-column: 1 / 13; grid-row: 21 / 29; }
 }
 .fineprint { margin-top: var(--s-4); font-size: var(--fs-small); color: var(--muted-light); max-width: 46rem; }
 .fineprint a { color: var(--paper); }
@@ -1138,3 +1137,5 @@ main { overflow-x: clip; }
 /* ---------- Header nav: never wrap ---------- */
 .nav__menu a, .nav__menu .btn { white-space: nowrap; }
 .brand { flex-shrink: 0; }
+.site-footer__area { margin-top: var(--s-2); }
+.site-footer ul li:not(:has(a)) { display: flex; align-items: center; min-height: 40px; color: var(--paper); }

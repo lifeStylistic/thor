@@ -233,7 +233,7 @@
       sendOk.hidden = false; sendGo.hidden = true;
       Array.prototype.forEach.call(sendForm.querySelectorAll('.field, .field-row, .check'), function (el) { el.hidden = true; });
     }).catch(function () {
-      sendErr.innerHTML = 'Sorry, that didn’t go through. Please try again, or email Kyle at <a href="mailto:kylethorsness10@gmail.com">kylethorsness10@gmail.com</a> with your photo.';
+      sendErr.innerHTML = 'Sorry, that didn’t go through. Please try again, or email Kyle at <a href="mailto:thorconstructionco@gmail.com">thorconstructionco@gmail.com</a> with your photo.';
       sendErr.hidden = false; sendGo.disabled = false; sendGo.textContent = 'Send to Kyle';
     });
   });

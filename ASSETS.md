@@ -35,7 +35,7 @@ The phone photos are about 1500 px wide, so the largest size served is 1440 px. 
 
 ## Photography: illustrative (AI-generated)
 
-**None of these images shows a THOR Construction project.** They remain only where no real photo exists yet (fencing, painting, mood-board and background images). They were generated with Canva's AI image generator (via the Canva connector, December 2026) as photorealistic *design inspiration*, and every placement on the site is labeled "Illustrative image" or carries a section-level disclaimer. Canva's terms let the account holder use AI-generated output commercially. Check the current terms for the Canva account that generated them before launch.
+**None of these images shows a THOR Construction project.** They remain only where no real photo exists yet (drywall, painting, mood-board and background images). They were generated with Canva's AI image generator (via the Canva connector, December 2026) as photorealistic *design inspiration*, and every placement on the site is labeled "Illustrative image" or carries a section-level disclaimer. Canva's terms let the account holder use AI-generated output commercially. Check the current terms for the Canva account that generated them before launch.
 
 Do not caption these as THOR work, add locations or client names to them, or use them in before-and-after comparisons.
 
@@ -43,8 +43,8 @@ Do not caption these as THOR work, add locations or client names to them, or use
 |---|---|---|---|
 | `hero-kitchen.jpg` | MAHdYYZV2ws | Hero, kitchen service | Kitchen with white oak and charcoal cabinets, copper pendants, evergreen view at dusk |
 | `bathroom.jpg` | MAHdYQFXzfQ | Bathroom service, gallery | Floating oak vanity, handmade tile, walk-in shower |
-| `whole-home.jpg` | MAHdYVn_2lY | Whole-home service, gallery | Open living/dining room with fir beams |
-| `fencing.jpg` | MAHdYf5a18M | Fencing service | Horizontal cedar fence with black posts |
+| `whole-home.jpg` | MAHdYVn_2lY | Drywall service, gallery, backgrounds | Open living/dining room with fir beams |
+| `fencing.jpg` | MAHdYf5a18M | Not used (fencing is no longer offered) | Horizontal cedar fence with black posts |
 | `painting.jpg` | MAHdYm4MoK8 | Painting service, gallery | Painter's tape peeled from a crisp line between a deep green wall and white trim |
 | `craft.jpg` | MAHdYbthoB4 | About, gallery | Hands fitting a white oak joint |
 | `materials.jpg` | MAHdYR85Fg8 | Planning section, gallery | Flat-lay of wood, tile, stone and paint samples |
@@ -59,7 +59,7 @@ Responsive AVIF / WebP / JPEG files in `assets/img/` are generated from these ma
 
 ## Reviews
 
-Quotes on the Home, About and Contact pages are verbatim excerpts from public Google reviews of THOR Construction, as shown at https://reviews.birdeye.com/thor-construction-170386295416465 (read December 2026: 5.0 average, 17 Google reviews). Reviewers are shown by first name and last initial. Update the rating and count in `src/partials/reviews.html`, `src/pages/index.html`, `src/pages/about.html` and `src/pages/contact.html` as new reviews arrive. Out of courtesy, consider letting quoted reviewers know, or asking before featuring them.
+Quotes on the Home, About and Contact pages are verbatim excerpts from public Google reviews of THOR Construction. The review text was supplied by the site owner in December 2026 (copied from the Google Business Profile); the rating and count come from https://reviews.birdeye.com/thor-construction-170386295416465 (read December 2026: 5.0 average, 17 Google reviews). Excerpts stop at a full sentence before Google's "More" cut-off, and "…" marks a skipped sentence. Reviewers are shown by first name and last initial. Update the rating and count in `src/partials/reviews.html`, `src/pages/index.html`, `src/pages/about.html` and `src/pages/contact.html` as new reviews arrive. Out of courtesy, consider letting quoted reviewers know, or asking before featuring them.
 
 ## Fonts
 
@@ -72,7 +72,7 @@ Quotes on the Home, About and Contact pages are verbatim excerpts from public Go
 
 The strongest upgrade available is real photos of THOR's own work. Priority list:
 
-1. A THOR fence and a painting job (the last services still shown with illustrative images).
+1. A THOR drywall job and a painting job (the last services still shown with illustrative images).
 2. Finished photos of the in-progress jobs (iridescent glass bathroom, grey tile shower with fixtures).
 3. Higher-resolution originals of the kitchen for the full-screen banners.
 4. A photo of the owner on a job site (for the About section).

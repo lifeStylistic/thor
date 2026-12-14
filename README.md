@@ -84,7 +84,7 @@ Corner radii (`--r-lg`, `--r-md`, `--r-sm`), shadows, durations, distances and e
 
 ## Inquiry form
 
-There is no form backend. The form opens the visitor's email app with a pre-filled message to kylethorsness10@gmail.com. The page tells visitors that the message is not sent until they press send, and shows the direct email and phone as a fallback. To receive submissions directly instead, connect a form service such as Netlify Forms, Formspree or Cloudflare Pages Functions, and show a success message only after that service confirms receipt.
+The form posts to Netlify Forms (`estimate`). The success message appears only after Netlify confirms the submission. If that fails, the visitor's email app opens with a pre-filled message to thorconstructionco@gmail.com, and the direct email and phone are shown as a fallback. Netlify emails new submissions to the address set under Project configuration → Notifications.
 
 ## "See your remodel" AI tool (`/visualize/`)
 

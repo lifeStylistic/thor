@@ -9,7 +9,7 @@
 
   var doc = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var EMAIL = 'kylethorsness10@gmail.com';
+  var EMAIL = 'thorconstructionco@gmail.com';
 
   /* ---------- Scroll reveals ---------- */
   var reveals = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
