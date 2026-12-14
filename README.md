@@ -27,7 +27,7 @@ Then open http://localhost:8080. Pages use root-relative links (`/services/`), s
 
 ## Site address
 
-`SITE` at the top of `tools/build_pages.py` sets the address used for canonical links, share previews and search data. It is currently `https://thorconstruction.netlify.app`. When thorconstructionremodel.com is connected to Netlify, change it to `https://thorconstructionremodel.com`, rebuild the pages and publish. Until then phones would share the old site's address.
+`SITE` at the top of `tools/build_pages.py` sets the address used for canonical links, share previews and search data. It is `https://thor.construction`, the domain connected to Netlify as the primary domain. `www.thor.construction` and `thorconstruction.netlify.app` redirect to it. If the domain ever changes, update `SITE` and the redirect in `netlify.toml`, rebuild the pages and publish.
 
 ## Editing
 

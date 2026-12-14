@@ -21,3 +21,10 @@
   to = "/.netlify/functions/render-status"
   status = 200
   force = true
+
+# Send the old Netlify address to the real domain (deploy previews use other hosts and are unaffected).
+[[redirects]]
+  from = "https://thorconstruction.netlify.app/*"
+  to = "https://thor.construction/:splat"
+  status = 301
+  force = true
