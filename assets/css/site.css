@@ -931,9 +931,12 @@ main { overflow-x: clip; }
 .hero__credit--real::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .45rem; border-radius: 50%; background: var(--cedar); vertical-align: .05em; }
 .svc-card__tag { position: absolute; z-index: 2; top: var(--s-2); left: var(--s-2); padding: .3rem .7rem; border-radius: 999px; background: var(--cedar); color: var(--ink); font-size: .6875rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 .svc-card__tag--ill { background: rgba(20, 20, 19, .72); color: var(--paper); font-weight: 500; }
-/* Home + Work banners: keep the hood, range and island in frame; the tall source suits phones */
-.page--index .hero__media img, .page-hero--work .page-hero__media img { object-position: 50% 64%; }
-@media (max-width: 767px) { .page--index .hero__media img, .page-hero--work .page-hero__media img { object-position: 55% 60%; } }
+/* Work banner: keep the hood, range and island in frame; the tall source suits phones */
+.page-hero--work .page-hero__media img { object-position: 50% 64%; }
+@media (max-width: 767px) { .page-hero--work .page-hero__media img { object-position: 55% 60%; } }
+/* Home banner: wave-tile shower. Keep the lit mosaic niche and bench in frame. */
+.page--index .hero__media img { object-position: 50% 36%; }
+@media (max-width: 767px) { .page--index .hero__media img { object-position: 50% 40%; } }
 .svc-card--a img { object-position: 50% 58% !important; }
 .svc-card--c img { object-position: 50% 58%; }
 .svc--feature .svc__media img { object-position: 50% 66%; }
