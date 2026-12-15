@@ -18,7 +18,8 @@ Supplied by the site owner in December 2026 as THOR Construction's own work. Sav
 |---|---|---|
 | `thor-fireplace.jpg`, `thor-fireplace-hearth.jpg` | Herringbone tile fireplace with stone-capped hearth | Home banner, Services (tile), Our Work gallery |
 | `thor-wave-shower.jpg`, `thor-wave-shower-night.jpg`, `thor-wave-shower-bench.jpg` | Wave-tile shower with lit mosaic niche and bench | Our Work banner, Home floating tile and About teaser, Services (bathroom), Our Work gallery |
-| `thor-grey-shower-corner.jpg`, `thor-grey-shower-niche.jpg`, `thor-grey-shower-valve.jpg` (in progress) | Handmade grey tile shower with stone-shelf niche | Home card, About, Our Work |
+| `thor-grey-shower-corner.jpg`, `thor-grey-shower-niche.jpg`, `thor-grey-shower-valve.jpg` (in progress) | Handmade grey tile shower with stone-shelf niche | About, Our Work |
+| `thor-white-subway-shower.jpg` | White subway tile shower with black hex floor, niche and glass doors | Home bathroom card |
 | `thor-glass-shower.jpg`, `thor-glass-bath-wall.jpg`, `thor-glass-vanity.jpg`, `thor-glass-floor.jpg` (all in progress) | Iridescent glass tile bathroom | Home statement tile, Our Work |
 | `thor-stone-shower.jpg`, `thor-stone-shower-seat.jpg`, `thor-stone-shower-floor.jpg` (in progress) | Stone-look tile shower, pebble niche and floor, teak seat | Home statement tile, Our Work |
 | `thor-mosaic-backsplash.jpg` | Linear glass and marble mosaic backsplash | Home and Services kitchen cards, Our Work gallery |
