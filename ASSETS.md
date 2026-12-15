@@ -16,15 +16,12 @@ Supplied by the site owner in December 2026 as THOR Construction's own work. Sav
 
 | Master (`assets/img/src/`) | Subject | Used on |
 |---|---|---|
-| `thor-kitchen-wide.jpg` | Kitchen: butcher-block island, wood hood, patterned backsplash | Home banner, Our Work banner, Services (kitchen), Our Work gallery |
-| `thor-kitchen-range.jpg` | Kitchen range wall and wood hood | Home service card, Our Work gallery |
-| `thor-kitchen-window.jpg` | Kitchen sink window and lit floating shelves | Services (floating tile), Our Work gallery |
-| `thor-fireplace.jpg`, `thor-fireplace-hearth.jpg` | Herringbone tile fireplace with stone-capped hearth | Home card, Services (whole home), Home About teaser, Our Work gallery |
-| `thor-wave-shower.jpg`, `thor-wave-shower-night.jpg`, `thor-wave-shower-bench.jpg` | Wave-tile shower with lit mosaic niche and bench | Home banner tile, Services (bathroom), Our Work |
+| `thor-fireplace.jpg`, `thor-fireplace-hearth.jpg` | Herringbone tile fireplace with stone-capped hearth | Home banner, Services (tile), Our Work gallery |
+| `thor-wave-shower.jpg`, `thor-wave-shower-night.jpg`, `thor-wave-shower-bench.jpg` | Wave-tile shower with lit mosaic niche and bench | Our Work banner, Home floating tile and About teaser, Services (bathroom), Our Work gallery |
 | `thor-grey-shower-corner.jpg`, `thor-grey-shower-niche.jpg`, `thor-grey-shower-valve.jpg` (in progress) | Handmade grey tile shower with stone-shelf niche | Home card, About, Our Work |
 | `thor-glass-shower.jpg`, `thor-glass-bath-wall.jpg`, `thor-glass-vanity.jpg`, `thor-glass-floor.jpg` (all in progress) | Iridescent glass tile bathroom | Home statement tile, Our Work |
 | `thor-stone-shower.jpg`, `thor-stone-shower-seat.jpg`, `thor-stone-shower-floor.jpg` (in progress) | Stone-look tile shower, pebble niche and floor, teak seat | Home statement tile, Our Work |
-| `thor-mosaic-backsplash.jpg` | Linear glass and marble mosaic backsplash | Home banner tile, Our Work |
+| `thor-mosaic-backsplash.jpg` | Linear glass and marble mosaic backsplash | Home and Services kitchen cards, Our Work gallery |
 | `thor-white-shower.jpg` | Vertical white tile shower with mosaic band | Our Work |
 
 The phone photos are about 1500 px wide, so the largest size served is 1440 px. Higher-resolution originals from Kyle's camera roll would sharpen the full-screen banners.
@@ -74,7 +71,7 @@ The strongest upgrade available is real photos of THOR's own work. Priority list
 
 1. A THOR drywall job and a painting job (the last services still shown with illustrative images).
 2. Finished photos of the in-progress jobs (iridescent glass bathroom, grey tile shower with fixtures).
-3. Higher-resolution originals of the kitchen for the full-screen banners.
+3. A finished THOR kitchen remodel. The earlier kitchen photos were removed in December 2026 because THOR can't use them.
 4. A photo of the owner on a job site (for the About section).
 5. Matched before-and-after pairs from the same project (would enable a before/after slider).
 
